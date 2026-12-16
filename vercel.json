@@ -1,3 +1,11 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.thygge.dk" }],
+      "destination": "https://thygge.dk/:path*",
+      "permanent": true
+    }
+  ]
 }
