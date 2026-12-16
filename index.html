@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THYgge · Mikrobager & café i Cold Hawaii</title>
+<meta name="description" content="THYgge er et nyt mikrobageri og café i Cold Hawaii, Thy. Skriv dig op og vær blandt de første, der hører, når vi åbner.">
+<meta property="og:title" content="THYgge · Mikrobager & café i Cold Hawaii">
+<meta property="og:description" content="Surdej, kaffe og hygge ved Vesterhavet. Skriv dig op og hør først, når vi åbner.">
+<meta property="og:image" content="/logo.png">
+<meta name="theme-color" content="#f8f4ef">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  :root {
+    --bg: #f8f4ef;
+    --paper: #fffdf9;
+    --ink: #1f1b18;
+    --muted: #6b625a;
+    --wheat: #c48a55;
+    --wheat-dark: #a06a3a;
+    --line: #e6ddd1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 22px 48px;
+    text-align: center;
+  }
+  .logo {
+    width: min(340px, 78vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--wheat-dark);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(28px, 6vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    letter-spacing: -.01em;
+  }
+  .lead { color: var(--muted); margin: 0 auto 30px; max-width: 460px; }
+  form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: left;
+    box-shadow: 0 1px 0 rgba(31,27,24,.03), 0 12px 32px -20px rgba(120,80,40,.25);
+  }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+  input[type=text], input[type=email] {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus { outline: none; border-color: var(--wheat); box-shadow: 0 0 0 3px rgba(196,138,85,.2); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  button {
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ink);
+    border: 0;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+  }
+  button:hover { background: #3a322c; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .6; cursor: default; }
+  .fine { font-size: 13px; color: var(--muted); margin: 14px 0 0; text-align: center; }
+  .msg { margin: 14px 0 0; font-size: 15px; text-align: center; min-height: 1em; }
+  .msg.err { color: #a33b2b; }
+  .done { text-align: center; padding: 10px 0; }
+  .done h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500; font-size: 26px; margin: 0 0 8px;
+  }
+  .done p { color: var(--muted); margin: 0; }
+  .wheat { color: var(--wheat); font-size: 28px; line-height: 1; margin-bottom: 8px; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li { font-size: 14px; color: var(--muted); }
+  .facts strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  .contact { margin-top: 34px; font-size: 15px; color: var(--muted); }
+  a { color: var(--wheat-dark); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 20px 26px; }
+  @media (max-width: 460px) {
+    main { padding-top: 20px; }
+    form { padding: 20px; }
+    .facts { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/logo.png" alt="THYgge – mikrobager & café" width="820" height="760">
+  <div class="tag">Åbner snart i Cold Hawaii</div>
+  <h1>Surdej, god kaffe og hygge ved Vesterhavet</h1>
+  <p class="lead">Vi er ved at bygge et lille mikrobageri med café i Thy, hvor brødet bages og kaffen drikkes samme sted. Skriv dig op, så er du blandt de første, der hører, når ovnen bliver tændt.</p>
+
+  <form id="signup" novalidate>
+    <div id="fields">
+      <label for="name">Navn</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <div class="hp" aria-hidden="true">
+        <label for="website">Lad dette felt være tomt</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button id="btn" type="submit">Giv mig besked</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="fine">Vi bruger kun din email til nyheder om THYgge. Ingen spam, og du kan altid blive slettet igen.</p>
+    </div>
+  </form>
+
+  <ul class="facts">
+    <li><strong>Mikrobageri</strong>Surdejsbrød og bagværk i små mængder</li>
+    <li><strong>Café</strong>Nyd det lunt med en kop kaffe, samme sted</li>
+    <li><strong>Thy</strong>Lige ved bølgerne i Cold Hawaii</li>
+  </ul>
+
+  <p class="contact">Kan du ikke vente med dine spørgsmål?<br>Skriv til <a href="mailto:info@thygge.dk">info@thygge.dk</a></p>
+</main>
+<footer>© <span id="y">2026</span> THYgge · Mikrobager & café</footer>
+
+<script>
+  const SUPABASE_URL = "https://wpwuxljlavojxhlqugyb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_ghFV5FSmsC5ApeQbcd8BEQ_lx34h4Nv";
+
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  const form = document.getElementById("signup");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("btn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.className = "msg";
+    msg.textContent = "";
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+
+    if (form.website.value) return showDone(name);
+    if (!name) return fail("Skriv venligst dit navn.", form.name);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Tjek venligst din email.", form.email);
+
+    btn.disabled = true;
+    btn.textContent = "Sender …";
+    try {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/thygge_signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
+        body: JSON.stringify({ p_name: name, p_email: email }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      showDone(name);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Giv mig besked";
+      fail("Noget gik galt. Prøv igen, eller skriv til info@thygge.dk.");
+    }
+  });
+
+  function fail(text, field) {
+    msg.className = "msg err";
+    msg.textContent = text;
+    if (field) field.focus();
+  }
+
+  function showDone(name) {
+    const first = (name || "").split(" ")[0];
+    const box = document.createElement("div");
+    box.className = "done";
+    box.innerHTML = '<div class="wheat">✦</div><h2></h2><p>Du er på listen. Vi skriver til dig, så snart vi kender åbningsdatoen.</p>';
+    box.querySelector("h2").textContent = first ? "Tak, " + first + "!" : "Tak!";
+    form.replaceChildren(box);
+  }
+</script>
+</body>
+</html>
