@@ -44,10 +44,10 @@ input[type=text], input[type=email] {
 input:focus { outline: none; border-color: var(--wheat); box-shadow: 0 0 0 3px rgba(196,138,85,.2); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 button {
-  font: inherit; font-weight: 600; color: #fff; background: var(--ink); border: 0;
+  font: inherit; font-weight: 600; color: #fff; background: var(--green); border: 0;
   border-radius: 10px; padding: 13px; cursor: pointer; transition: background .15s, transform .05s;
 }
-button:hover { background: #3a322c; }
+button:hover { background: #3a4b34; }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: .6; cursor: default; }
 #btn { width: 100%; }
@@ -128,10 +128,10 @@ a:hover { color: var(--ink); }
 .tagline { font-size: 17px; color: var(--ink); font-style: italic; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 a.button {
-  display: inline-block; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px;
+  display: inline-block; background: var(--green); color: #fff; padding: 12px 18px; border-radius: 10px;
   text-decoration: none; font-weight: 600; font-size: 15px; transition: background .15s;
 }
-a.button:hover { background: #3a322c; color: #fff; }
+a.button:hover { background: #3a4b34; color: #fff; }
 a.button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 a.button.ghost:hover { border-color: var(--wheat); }
 .divider { border: 0; border-top: 1px solid var(--line); margin: 34px 0 0; }
