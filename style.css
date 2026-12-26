@@ -171,6 +171,7 @@ a.button.ghost:hover { border-color: var(--wheat); }
 footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 0 20px 24px; }
 footer address { font-style: normal; font-size: 14px; color: var(--ink); display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 36px; margin-bottom: 14px; }
 footer address strong { display: block; font-weight: 600; }
+footer .nb { white-space: nowrap; }
 @media (max-width: 460px) {
   .teaser { flex-direction: column; align-items: flex-start; gap: 6px; }
   .box { padding: 18px; }
