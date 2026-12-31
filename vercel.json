@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/aarshjul", "destination": "/om#aarshjul", "permanent": false },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.thygge.dk" }],
