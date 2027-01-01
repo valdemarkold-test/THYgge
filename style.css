@@ -105,6 +105,10 @@ a:hover { color: var(--ink); }
   text-decoration: none; text-align: left; transition: background .15s;
 }
 .teaser:hover { background: #3a4b34; color: #fff; }
+.teaser.light { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.teaser.light:hover { border-color: var(--wheat); }
+.teaser.light .go { color: var(--green); }
+.teaser + .teaser { margin-top: 10px; }
 .teaser strong { display: block; font-weight: 600; font-size: 15.5px; }
 .teaser small { display: block; opacity: .8; font-size: 13px; }
 .teaser .go { white-space: nowrap; font-weight: 600; font-size: 14px; }
