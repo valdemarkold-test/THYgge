@@ -161,8 +161,9 @@ a.button.ghost:hover { border-color: var(--wheat); }
 .wheel { margin: 24px 0 0; }
 .wheel svg { display: block; width: 100%; height: auto; }
 .wheel path { stroke: var(--bg); stroke-width: 3; }
-.wheel text { font-size: 12.5px; fill: var(--ink); text-anchor: middle; }
+.wheel text { font-size: 12px; fill: var(--ink); text-anchor: middle; }
 .wheel .m { font-size: 14px; font-weight: 600; }
+.wheel .t { font-size: 10.5px; fill: var(--muted); }
 .wheel .hub { font-size: 32px; }
 .wheel .hub-year { font-size: 17px; fill: var(--muted); }
 .w-v { fill: #e6e1d9; background: #e6e1d9; }
@@ -174,6 +175,7 @@ a.button.ghost:hover { border-color: var(--wheat); }
 /* Hjulet viser månederne på store skærme; listen er til mobil og skærmlæsere */
 .months { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .months li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 10px 14px; border-radius: 10px; margin-bottom: 6px; font-size: 15px; }
+.months small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .months strong, .events strong { font-weight: 600; }
 .page .note { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
 .events li { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
