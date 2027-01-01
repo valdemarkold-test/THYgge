@@ -157,6 +157,14 @@ a.button.ghost:hover { border-color: var(--wheat); }
 .offer small { color: inherit; opacity: .8; }
 .offer > strong { font-size: 22px; }
 
+/* Følg byggeriet */
+.build { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 18px; }
+.build figure { margin: 0; }
+.build img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+.build figcaption { font-size: 14.5px; margin-top: 8px; }
+.build time { display: block; font-size: 13px; color: var(--wheat-dark); }
+@media (max-width: 460px) { .build { grid-template-columns: 1fr; } }
+
 /* Årshjul */
 .wheel { margin: 24px 0 0; }
 .wheel svg { display: block; width: 100%; height: auto; }
