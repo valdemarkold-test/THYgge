@@ -164,6 +164,7 @@ a.button.ghost:hover { border-color: var(--wheat); }
 .wheel text { font-size: 12px; fill: var(--ink); text-anchor: middle; }
 .wheel .m { font-size: 14px; font-weight: 600; }
 .wheel .t { font-size: 10.5px; fill: var(--muted); }
+.heart { color: #c8322b; fill: #c8322b; }
 .wheel .hub { font-size: 32px; }
 .wheel .hub-year { font-size: 17px; fill: var(--muted); }
 .w-v { fill: #e6e1d9; background: #e6e1d9; }
