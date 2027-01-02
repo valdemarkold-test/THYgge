@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestillinger · THYgge, bager & café i Nørre Vorupør</title>
+<meta name="description" content="Bestil brød, kager og kagemænd hos THYgge, og hent det frisk på Vesterhavsgade 132 i Nørre Vorupør.">
+<meta property="og:title" content="Bestillinger · THYgge">
+<meta property="og:description" content="Bestil brød, kager og kagemænd, og hent det frisk i Nørre Vorupør.">
+<meta property="og:image" content="https://thygge.dk/deling.png">
+<meta name="theme-color" content="#f8f4ef">
+<link rel="icon" href="/ikon.png">
+<link rel="apple-touch-icon" href="/ikon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="topbar" role="note"><span>Åbner i april</span><span>Surdej, kager, sandwich, kaffe …</span><span>Apr–sep alle dage 7–17 · okt–mar tir–søn 7–15</span></div>
+<nav class="nav" aria-label="Sider"><a href="/">THYgge</a><a href="/menu">Produkter</a><a href="/bestillinger" aria-current="page">Bestillinger</a><a href="/job">Job</a><a href="/engros">Engros</a></nav>
+<main class="page">
+  <a class="logo-link" href="/"><img class="logo" src="/thygge-logo.svg" alt="THYgge – bager & café" width="242" height="84"></a>
+
+  <h1 class="eyebrow">Bestillinger</h1>
+  <p class="lead">Vælg fra sortimentet, eller skriv selv, hvad du ønsker. Vi bager og pakker så tæt på afhentning som muligt, så det er friskt, når du henter det.</p>
+  <p class="note">Vi åbner til april, så du kan bestille til afhentning fra da af. Udvalg og priser kan nå at ændre sig inden da.</p>
+
+  <form id="order" class="order" novalidate>
+    <div id="groups"></div>
+
+    <label for="wish">Andet, du ønsker</label>
+    <textarea id="wish" rows="3" maxlength="500" placeholder="Fx navn på kagemandens skilt, allergier eller noget, der ikke står på listen"></textarea>
+
+    <div class="row">
+      <div><label for="day">Afhentes den</label><input id="day" type="date" required></div>
+      <div><label for="slot">Tidspunkt</label><select id="slot" required></select></div>
+    </div>
+    <div class="row">
+      <div><label for="name">Navn</label><input id="name" type="text" autocomplete="name" maxlength="120" required></div>
+      <div><label for="phone">Telefon</label><input id="phone" type="tel" autocomplete="tel" maxlength="20" required></div>
+    </div>
+
+    <p class="sum" aria-live="polite"><span id="count">Ingen varer valgt</span><strong id="total"></strong></p>
+    <button id="btn" type="submit">Lav bestillingen som mail</button>
+    <p class="msg" id="msg" role="alert"></p>
+    <p class="fine">Din egen mail åbner med bestillingen klar til <a href="mailto:info@thygge.dk">info@thygge.dk</a>. Bestillingen gælder, når vi har bekræftet den.</p>
+  </form>
+
+  <section class="box" id="ready" tabindex="-1" hidden>
+    <h2>Tryk send i din mail</h2>
+    <p>Bestillingen er først afsted, når du har sendt mailen. Åbnede der ikke en mail, så kopiér teksten, og send den til <a href="mailto:info@thygge.dk">info@thygge.dk</a>.</p>
+    <pre id="text"></pre>
+    <div class="actions">
+      <a class="button" id="again" href="mailto:info@thygge.dk">Åbn mailen igen</a>
+      <button type="button" class="plain" id="copy">Kopiér bestillingen</button>
+      <button type="button" class="plain" id="edit">Ret bestillingen</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <address><span><strong>Nørre Vorupør</strong> Vesterhavsgade 132</span><span><strong>Klitmøller</strong> På vej</span></address>
+  © 2027 THYgge · Bager & café · <span class="nb">Nørre Vorupør - Klitmøller</span>
+</footer>
+<script>
+  /* Navn, pris for 1, pris for 2 (0 = ingen rabat), varianter. Skal passe med tavlerne på Produkter. */
+  const GROUPS = [
+    ["Brød", [
+      ["Surdejsboller", 12, 20, ["Med sesam", "Uden sesam", "Grove med knas"]],
+      ["Håndværker", 12, 20],
+      ["Baguette 450 g", 25, 40],
+      ["THYgges Mormor 500 g", 25, 45],
+      ["Focaccia 500 g", 30, 50],
+      ["Surdejsbrød 700 g", 30, 50, ["Moffe", "Isabell", "“Lig’ godt grov”"]],
+      ["Alm. rugbrød 1.000 g", 35, 60, ["Soft", "95 %"]],
+      ["Bagerens rugbrød 1.000 g", 45, 80],
+      ["Knækbrød pr. pose", 35, 60],
+    ]],
+    ["Wienerbrød & croissanter", [
+      ["Wienerbrød & bløddej", 20, 35, ["VØ snegl", "Snegl", "Kanelbullar", "Kardemommesnurrer", "Kjøvenhavner Birkes"]],
+      ["Croissant", 25, 45],
+      ["Pain au chocolat", 25, 45],
+      ["Mandelcroissant", 25, 45],
+      ["Kringlen & stangen", 65, 100, ["Wienerkringle", "Kanelstang"]],
+    ]],
+    ["Kager", [
+      ["VØ Pinky", 25, 45],
+      ["Træstammer", 25, 45],
+      ["THYgges sure", 25, 45],
+      ["Gulerodskage", 25, 45],
+      ["Pomme fine", 25, 45],
+      ["Franske soggy marengs", 25, 45, ["Lakrids", "Chokolade", "Naturel"]],
+      ["Mini-flødeboller", 25, 45, ["Lakrids", "Kokos", "Alm."]],
+      ["Bærtærte", 95, 0],
+    ]],
+    ["Kagemænd & festkager", [
+      ["Kagemænd / damer / personer", 150, 0, ["Wienerbrød", "Brunsviger", "Boller"]],
+      ["VØ Pinky kagemand", 165, 0],
+      ["Festkager", 175, 0, ["Pomme fine", "Gulerodskage", "Jordbærkage", "Brownie", "Mazarin"]],
+    ]],
+  ];
+  const MAIL = "info@thygge.dk", FIRST = "2027-04-01", MAX = 99;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const kr = (n) => n.toLocaleString("da-DK") + ",–";
+  const items = [];
+
+  GROUPS.forEach(([title, list], g) => {
+    const box = el("details", "group");
+    box.open = g === 0;
+    const head = el("summary", "", title), badge = el("span", "badge");
+    head.append(badge);
+    box.append(head);
+    const group = { badge, items: [] };
+    list.forEach(([name, one, two, variants]) => {
+      const item = { name, one, two, lines: [] };
+      const top = el("div", "item"), label = el("span", "n", name.replace(/ g$/, "\u00a0g"));
+      label.append(el("small", "", two ? kr(one) + " · 2 for " + kr(two) : kr(one)));
+      top.append(label);
+      box.append(top);
+      (variants || [""]).forEach((v) => {
+        const line = { v, n: 0 }, full = v ? name + ", " + v : name;
+        const step = el("span", "step"), less = el("button", "", "−"), out = el("output", "", "0"), more = el("button", "", "+");
+        less.type = more.type = "button";
+        less.setAttribute("aria-label", "Færre: " + full);
+        more.setAttribute("aria-label", "Flere: " + full);
+        const set = (n) => { line.n = Math.max(0, Math.min(MAX, n)); out.textContent = line.n; step.classList.toggle("on", line.n > 0); less.disabled = !line.n; update(); };
+        less.addEventListener("click", () => set(line.n - 1));
+        more.addEventListener("click", () => set(line.n + 1));
+        less.disabled = true;
+        step.append(less, out, more);
+        if (v) { const row = el("div", "item sub"); row.append(el("span", "n", v), step); box.append(row); }
+        else top.append(step);
+        item.lines.push(line);
+      });
+      items.push(item);
+      group.items.push(item);
+    });
+    box.group = group;
+    $("groups").append(box);
+  });
+
+  const qty = (item) => item.lines.reduce((a, l) => a + l.n, 0);
+  const price = (item) => { const n = qty(item); return item.two ? Math.floor(n / 2) * item.two + (n % 2) * item.one : n * item.one; };
+  const sum = (list, f) => list.reduce((a, i) => a + f(i), 0);
+
+  function update() {
+    document.querySelectorAll(".group").forEach((b) => { const n = sum(b.group.items, qty); b.group.badge.textContent = n ? n + " valgt" : ""; });
+    const n = sum(items, qty);
+    $("count").textContent = n ? n + " stk. i alt" : "Ingen varer valgt";
+    $("total").textContent = n ? kr(sum(items, price)) : "";
+  }
+
+  /* Afhentning: tidligst i morgen og tidligst 1. april. Okt–mar er der lukket mandag og lukker kl. 15. */
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  const min = iso(tomorrow) > FIRST ? iso(tomorrow) : FIRST;
+  $("day").min = min;
+  const date = () => { const [y, m, d] = $("day").value.split("-").map(Number); return y ? new Date(y, m - 1, d) : null; };
+  const winter = (d) => d && (d.getMonth() < 3 || d.getMonth() > 8);
+  function slots() {
+    const keep = $("slot").value, end = winter(date()) ? 15 : 17;
+    $("slot").replaceChildren(new Option("Vælg", ""));
+    for (let h = 7; h < end; h++) $("slot").add(new Option("Kl. " + h + "–" + (h + 1)));
+    $("slot").value = keep;
+    if ($("slot").selectedIndex < 0) $("slot").value = "";
+  }
+  $("day").addEventListener("change", slots);
+  slots();
+
+  function fail(text, field) { $("msg").className = "msg err"; $("msg").textContent = text; if (field) field.focus(); }
+
+  $("order").addEventListener("submit", (e) => {
+    e.preventDefault();
+    $("msg").textContent = "";
+    const wish = $("wish").value.trim(), name = $("name").value.trim(), phone = $("phone").value.trim(), d = date();
+    if (!sum(items, qty) && !wish) return fail("Vælg mindst én vare, eller skriv, hvad du ønsker.", $("wish"));
+    if (!d) return fail("Vælg en dag til afhentning.", $("day"));
+    if ($("day").value < min) return fail("Vælg tidligst " + min.split("-").reverse().map(Number).join(".") + ".", $("day"));
+    if (winter(d) && d.getDay() === 1) return fail("Vi har lukket om mandagen fra oktober til marts. Vælg en anden dag.", $("day"));
+    if (!$("slot").value) return fail("Vælg et tidspunkt.", $("slot"));
+    if (!name) return fail("Skriv venligst dit navn.", $("name"));
+    if (phone.replace(/\D/g, "").length < 8) return fail("Tjek venligst dit telefonnummer.", $("phone"));
+
+    const day = d.toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const out = ["Afhentes: " + day + ", " + $("slot").value.toLowerCase(), "Navn: " + name, "Telefon: " + phone, ""];
+    items.forEach((i) => i.lines.forEach((l) => { if (l.n) out.push(l.n + " x " + i.name + (l.v ? ", " + l.v : "")); }));
+    if (sum(items, qty)) out.push("", "Pris for varerne: " + sum(items, price).toLocaleString("da-DK") + " kr.");
+    if (wish) out.push("", "Andet: " + wish);
+    const text = out.join("\n");
+    const link = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Bestilling til " + d.getDate() + "." + (d.getMonth() + 1) + ". fra " + name) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
+    $("text").textContent = text;
+    $("again").href = link;
+    $("order").hidden = true;
+    $("ready").hidden = false;
+    $("ready").focus();
+    location.href = link;
+  });
+
+  $("edit").addEventListener("click", () => { $("ready").hidden = true; $("order").hidden = false; });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("text").textContent); $("copy").textContent = "Kopieret"; }
+    catch (err) { getSelection().selectAllChildren($("text")); $("copy").textContent = "Teksten er markeret"; }
+    setTimeout(() => { $("copy").textContent = "Kopiér bestillingen"; }, 2500);
+  });
+</script>
+</body>
+</html>
